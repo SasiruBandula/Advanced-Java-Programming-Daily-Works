@@ -2,28 +2,40 @@ interface Stack {
     public void push(int data);
     public void pop();
     public int size();
+    public int capacity();
     public boolean isEmpty();
 }
 
 class StackImpl implements Stack {
 
     private int[] dataArray;
+    private int size;
+    private int capacity;
 
     StackImpl() {
         dataArray = new int[0];
+        size = 0;
+        capacity = 0;
     }
 
     @Override
     public void push(int data) {
-        extendsArray();
-        dataArray[dataArray.length - 1] = data;
+
+        if (size == capacity) {
+            extendsArray();
+        }
+
+        dataArray[size] = data;
+        size++;
     }
 
     private void extendsArray() {
 
-        int[] tempDataArray = new int[dataArray.length + 1];
+        capacity = (capacity == 0) ? 1 : capacity * 2;
 
-        for (int i = 0; i < dataArray.length; i++) {
+        int[] tempDataArray = new int[capacity];
+
+        for (int i = 0; i < size; i++) {
             tempDataArray[i] = dataArray[i];
         }
 
@@ -34,25 +46,23 @@ class StackImpl implements Stack {
     public void pop() {
 
         if (!isEmpty()) {
-
-            int[] tempDataArray = new int[dataArray.length - 1];
-
-            for (int i = 0; i < tempDataArray.length; i++) {
-                tempDataArray[i] = dataArray[i];
-            }
-
-            dataArray = tempDataArray;
+            size--;
         }
     }
 
     @Override
     public boolean isEmpty() {
-        return size() <= 0;
+        return size == 0;
     }
 
     @Override
     public int size() {
-        return dataArray.length;
+        return size;
+    }
+
+    @Override
+    public int capacity() {
+        return capacity;
     }
 
     @Override
@@ -60,7 +70,7 @@ class StackImpl implements Stack {
 
         String list = "[";
 
-        for (int i = 0; i < dataArray.length; i++) {
+        for (int i = 0; i < size; i++) {
             list += dataArray[i] + ", ";
         }
 
@@ -76,6 +86,9 @@ class Demo {
 
         System.out.println("Stack is empty    : " + s1.isEmpty());
         System.out.println("Size of the Stack : " + s1.size());
+        System.out.println("Capacity          : " + s1.capacity());
+
+        System.out.println();
 
         s1.push(10);
         s1.push(20);
@@ -83,15 +96,18 @@ class Demo {
         s1.push(40);
         s1.push(50);
 
-        System.out.println(s1);
-
+        System.out.println("Stack             : " + s1);
         System.out.println("Stack is empty    : " + s1.isEmpty());
         System.out.println("Size of the Stack : " + s1.size());
+        System.out.println("Capacity          : " + s1.capacity());
 
         System.out.println();
 
         s1.pop();
 
-        System.out.println(s1);
+        System.out.println("After POP");
+        System.out.println("Stack             : " + s1);
+        System.out.println("Size of the Stack : " + s1.size());
+        System.out.println("Capacity          : " + s1.capacity());
     }
 }
