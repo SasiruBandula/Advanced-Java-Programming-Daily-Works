@@ -1,0 +1,16 @@
+import java.io.*;
+import java.util.*;
+class Demo{
+	public static void main(String args[])throws IOException{
+		FileInputStream fis=new FileInputStream("Demo.java");
+		FileWriter fw=new FileWriter("Demo.txt");
+		
+		int code=fis.read();
+		while(code!=-1){
+			fw.write((char)code);
+			code=fis.read();
+		}
+		fw.flush(); //need to call flush
+		fw.close();
+	}
+}
